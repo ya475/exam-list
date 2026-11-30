@@ -23,12 +23,26 @@
 
     <!-- لیست آزمون‌ها برای کاربران -->
     <main id="examListContainer">
-        <p style="text-align:center; color:#7f8c8d;">در حال بارگذاری...</p>
+        <p style="text-align:center; color:#fff;">در حال بارگذاری...</p>
     </main>
 
+    <!-- پنجره لاگین (رمز عبور) -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="glass-panel login-box">
+            <h2>ورود ادمین</h2>
+            <p>لطفاً رمز عبور را وارد کنید</p>
+            <input type="password" id="adminPassword" placeholder="••••••••">
+            <p id="errorMsg" class="error-msg"></p>
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <button id="submitPasswordBtn" class="primary-btn">تایید</button>
+                <button id="closeLoginBtn" class="secondary-btn">بازگشت</button>
+            </div>
+        </div>
+    </div>
+
     <!-- پنل ادمین (کدساز) -->
-    <div class="admin-panel" id="adminPanel">
-        <div class="admin-content">
+    <div class="modal-overlay" id="adminPanel">
+        <div class="glass-panel admin-content">
             <h2>ساخت کد آزمون جدید</h2>
             
             <label>نام کتاب:</label>
@@ -47,13 +61,13 @@
                 <option value="پایان یافته">پایان یافته</option>
             </select>
 
-            <button id="generateCodeBtn">تولید کد JSON 🛠</button>
+            <button id="generateCodeBtn" class="primary-btn">تولید کد JSON 🛠</button>
             
             <!-- بخش نمایش کد تولید شده -->
             <textarea id="jsonOutput" readonly style="display:none;" rows="6"></textarea>
-            <button id="copyCodeBtn" style="display:none;" class="copy-btn">کپی کد 📋</button>
+            <button id="copyCodeBtn" style="display:none;" class="success-btn">کپی کد 📋</button>
 
-            <button id="cancelAdminBtn" class="cancel-btn">بستن پنل ❌</button>
+            <button id="cancelAdminBtn" class="secondary-btn">بازگشت به لیست ❌</button>
         </div>
     </div>
 
