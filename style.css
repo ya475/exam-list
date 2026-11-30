@@ -1,17 +1,38 @@
-/* --- تعریف فونت‌ها --- */
+/* --- تعریف فونت‌ها (مسیرها اصلاح شدند) --- */
 @font-face {
     font-family: 'AbarMid';
-    src: url('./fonts/AbarMid-Regular.woff2') format('woff2');
+    src: url('./AbarMid-Regular.woff2') format('woff2');
     font-weight: 400;
 }
 @font-face {
     font-family: 'AbarMid';
-    src: url('./fonts/AbarMid-Bold.woff2') format('woff2');
+    src: url('./AbarMid-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+}
+@font-face {
+    font-family: 'AbarMid';
+    src: url('./AbarMid-Bold.woff2') format('woff2');
     font-weight: 700;
+}
+@font-face {
+    font-family: 'AbarMid';
+    src: url('./AbarMid-ExtraBold.woff2') format('woff2');
+    font-weight: 800;
+}
+@font-face {
+    font-family: 'AbarMid';
+    src: url('./AbarMid-Black.woff2') format('woff2');
+    font-weight: 900;
 }
 
 /* --- استایل کلی (تم تاریک) --- */
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'AbarMid', sans-serif; }
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+    font-family: 'AbarMid', sans-serif; 
+}
+
 body { 
     background: #0a0a0a; /* مشکی */
     background-image: radial-gradient(circle at top right, #1a0b0b, #0a0a0a 60%); /* قرمز خیلی تیره */
@@ -25,107 +46,292 @@ header {
     background: rgba(10, 20, 30, 0.8); /* آبی نفتی */
     backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    color: white; padding: 20px;
-    display: flex; justify-content: space-between; align-items: center;
-    position: sticky; top: 0; z-index: 100;
+    color: white; 
+    padding: 20px;
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    position: sticky; 
+    top: 0; 
+    z-index: 100;
 }
-header h1 { font-weight: 700; font-size: 1.5rem; }
-.menu-btn { background: none; border: none; color: white; font-size: 2rem; cursor: pointer; transition: 0.3s; }
-.menu-btn:hover { color: #e74c3c; } /* قرمز */
+
+header h1 { 
+    font-weight: 700; 
+    font-size: 1.5rem; 
+}
+
+.menu-btn { 
+    background: none; 
+    border: none; 
+    color: white; 
+    font-size: 2rem; 
+    cursor: pointer; 
+    transition: 0.3s; 
+}
+
+.menu-btn:hover { 
+    color: #e74c3c; /* قرمز */
+}
 
 /* --- منوی همبرگری --- */
 .side-menu {
-    position: fixed; top: 0; right: -300px; width: 300px; height: 100vh;
+    position: fixed; 
+    top: 0; 
+    right: -300px; 
+    width: 300px; 
+    height: 100vh;
     background: rgba(15, 25, 35, 0.95); /* آبی نفتی شفاف */
     backdrop-filter: blur(15px);
     border-left: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: -5px 0 15px rgba(0,0,0,0.5);
     transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
-    z-index: 1000; padding: 20px;
-    display: flex; flex-direction: column; gap: 20px;
+    z-index: 1000; 
+    padding: 20px;
+    display: flex; 
+    flex-direction: column; 
+    gap: 20px;
 }
-.side-menu.active { right: 0; }
-.close-btn { align-self: flex-end; background: none; border: none; font-size: 2rem; cursor: pointer; color: #e74c3c; }
-.side-menu h2 { color: #fff; font-weight: 800; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+
+.side-menu.active { 
+    right: 0; 
+}
+
+.close-btn { 
+    align-self: flex-end; 
+    background: none; 
+    border: none; 
+    font-size: 2rem; 
+    cursor: pointer; 
+    color: #e74c3c; 
+}
+
+.side-menu h2 { 
+    color: #fff; 
+    font-weight: 800; 
+    border-bottom: 1px solid rgba(255,255,255,0.1); 
+    padding-bottom: 10px; 
+}
+
 .side-menu button { 
-    padding: 15px; background: #e74c3c; color: white; border: none; border-radius: 8px; 
-    font-size: 1rem; cursor: pointer; font-weight: 700; transition: 0.3s;
+    padding: 15px; 
+    background: #e74c3c; 
+    color: white; 
+    border: none; 
+    border-radius: 8px; 
+    font-size: 1rem; 
+    cursor: pointer; 
+    font-weight: 700; 
+    transition: 0.3s;
 }
-.side-menu button:hover { background: #c0392b; }
+
+.side-menu button:hover { 
+    background: #c0392b; 
+}
 
 /* --- لیست آزمون‌ها (کارت‌های شیشه‌ای) --- */
-main { padding: 20px; max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+main { 
+    padding: 20px; 
+    max-width: 800px; 
+    margin: 0 auto; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+}
+
 .exam-card {
     background: rgba(255, 255, 255, 0.05); /* شیشه‌ای */
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 20px; border-radius: 12px;
+    padding: 20px; 
+    border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
     border-right: 5px solid #1abc9c; /* آبی نفتی روشن */
-    display: flex; flex-direction: column; gap: 10px;
-    transition: transform 0.2s;
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px;
+    transition: transform 0.2s, background 0.2s;
 }
-.exam-card:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.08); }
-.exam-card h3 { color: #fff; font-weight: 700; }
-.exam-details { display: flex; justify-content: space-between; color: #aaa; font-size: 0.9rem; }
-.status-badge { padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; color: white; display: inline-block; font-weight: 700;}
+
+.exam-card:hover { 
+    transform: translateY(-2px); 
+    background: rgba(255, 255, 255, 0.08); 
+}
+
+.exam-card h3 { 
+    color: #fff; 
+    font-weight: 700; 
+}
+
+.exam-details { 
+    display: flex; 
+    justify-content: space-between; 
+    color: #aaa; 
+    font-size: 0.9rem; 
+}
+
+.status-badge { 
+    padding: 4px 10px; 
+    border-radius: 20px; 
+    font-size: 0.8rem; 
+    color: white; 
+    display: inline-block; 
+    font-weight: 700;
+}
+
 .status-pending { background-color: #f39c12; }
 .status-ongoing { background-color: #e74c3c; }
 .status-finished { background-color: #27ae60; }
 
 /* --- مودال‌ها (لاگین و ادمین) --- */
 .modal-overlay {
-    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
-    background: rgba(0,0,0,0.8); backdrop-filter: blur(5px);
-    z-index: 2000; justify-content: center; align-items: center;
+    display: none; 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100vh;
+    background: rgba(0,0,0,0.8); 
+    backdrop-filter: blur(5px);
+    z-index: 2000; 
+    justify-content: center; 
+    align-items: center;
 }
-.modal-overlay.active { display: flex; }
+
+.modal-overlay.active { 
+    display: flex; 
+}
 
 /* پنل شیشه‌ای */
 .glass-panel {
     background: rgba(20, 30, 40, 0.7); /* آبی نفتی تیره */
     backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.15);
-    padding: 30px; border-radius: 16px; width: 90%; max-width: 420px;
-    display: flex; flex-direction: column; gap: 12px;
+    padding: 30px; 
+    border-radius: 16px; 
+    width: 90%; 
+    max-width: 420px;
+    display: flex; 
+    flex-direction: column; 
+    gap: 12px;
     box-shadow: 0 15px 35px rgba(0,0,0,0.5);
     color: #fff;
 }
-.glass-panel h2 { font-weight: 700; text-align: center; margin-bottom: 5px; color: #fff;}
-.glass-panel p { text-align: center; color: #ccc; font-size: 0.9rem; margin-bottom: 10px; }
+
+.glass-panel h2 { 
+    font-weight: 700; 
+    text-align: center; 
+    margin-bottom: 5px; 
+    color: #fff;
+}
+
+.glass-panel p { 
+    text-align: center; 
+    color: #ccc; 
+    font-size: 0.9rem; 
+    margin-bottom: 10px; 
+}
 
 /* فرم‌ها */
-label { font-weight: 700; color: #ddd; font-size: 0.9rem;}
+label { 
+    font-weight: 700; 
+    color: #ddd; 
+    font-size: 0.9rem;
+}
+
 input, select {
-    padding: 12px; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 8px; color: #fff; font-family: 'AbarMid', sans-serif; font-size: 1rem;
+    padding: 12px; 
+    background: rgba(0,0,0,0.4); 
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px; 
+    color: #fff; 
+    font-family: 'AbarMid', sans-serif; 
+    font-size: 1rem;
     transition: 0.3s;
 }
-input:focus, select:focus { outline: none; border-color: #e74c3c; background: rgba(0,0,0,0.6); }
-option { background: #111; color: white; }
+
+input:focus, select:focus { 
+    outline: none; 
+    border-color: #e74c3c; 
+    background: rgba(0,0,0,0.6); 
+}
+
+option { 
+    background: #111; 
+    color: white; 
+}
 
 /* دکمه‌ها */
 .primary-btn {
-    margin-top: 10px; padding: 12px; background: #e74c3c; color: white; border: none; 
-    border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.3s; font-size: 1rem;
+    margin-top: 10px; 
+    padding: 12px; 
+    background: #e74c3c; 
+    color: white; 
+    border: none; 
+    border-radius: 8px; 
+    font-weight: 700; 
+    cursor: pointer; 
+    transition: 0.3s; 
+    font-size: 1rem;
 }
-.primary-btn:hover { background: #c0392b; }
+
+.primary-btn:hover { 
+    background: #c0392b; 
+}
+
 .secondary-btn {
-    padding: 12px; background: transparent; color: #e74c3c; border: 1px solid #e74c3c; 
-    border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.3s; font-size: 1rem; margin-top: 10px;
+    padding: 12px; 
+    background: transparent; 
+    color: #e74c3c; 
+    border: 1px solid #e74c3c; 
+    border-radius: 8px; 
+    font-weight: 700; 
+    cursor: pointer; 
+    transition: 0.3s; 
+    font-size: 1rem; 
+    margin-top: 10px;
 }
-.secondary-btn:hover { background: rgba(231, 76, 60, 0.1); }
+
+.secondary-btn:hover { 
+    background: rgba(231, 76, 60, 0.1); 
+}
+
 .success-btn {
-    padding: 12px; background: #27ae60; color: white; border: none; 
-    border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.3s; margin-top: 5px;
+    padding: 12px; 
+    background: #27ae60; 
+    color: white; 
+    border: none; 
+    border-radius: 8px; 
+    font-weight: 700; 
+    cursor: pointer; 
+    transition: 0.3s; 
+    margin-top: 5px;
+}
+
+.success-btn:hover {
+    background: #219150;
 }
 
 /* خروجی JSON */
 #jsonOutput { 
-    margin-top: 10px; padding: 15px; background: #050505; border: 1px dashed #1abc9c; 
-    border-radius: 8px; font-family: monospace; direction: ltr; text-align: left; 
-    color: #1abc9c; font-size: 0.9rem; resize: none;
+    margin-top: 10px; 
+    padding: 15px; 
+    background: #050505; 
+    border: 1px dashed #1abc9c; 
+    border-radius: 8px; 
+    font-family: monospace; 
+    direction: ltr; 
+    text-align: left; 
+    color: #1abc9c; 
+    font-size: 0.9rem; 
+    resize: none;
 }
 
 /* پیام خطا */
-.error-msg { color: #e74c3c !important; font-weight: 700; font-size: 0.85rem !important; min-height: 20px; margin: 0 !important; }
+.error-msg { 
+    color: #e74c3c !important; 
+    font-weight: 700; 
+    font-size: 0.85rem !important; 
+    min-height: 20px; 
+    margin: 0 !important; 
+    }
