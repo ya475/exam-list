@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لیست آزمون‌ها</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- هدر -->
+    <header>
+        <h1>لیست آزمون‌ها 📝</h1>
+        <button class="menu-btn" id="menuBtn">☰</button>
+    </header>
+
+    <!-- منوی همبرگری -->
+    <nav class="side-menu" id="sideMenu">
+        <button class="close-btn" id="closeBtn">&times;</button>
+        <h2>منو</h2>
+        <button id="adminPanelBtn">ورود به پنل ادمین ⚙️</button>
+    </nav>
+
+    <!-- لیست آزمون‌ها برای کاربران -->
+    <main id="examListContainer">
+        <p style="text-align:center; color:#7f8c8d;">در حال بارگذاری...</p>
+    </main>
+
+    <!-- پنل ادمین (کدساز) -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-content">
+            <h2>ساخت کد آزمون جدید</h2>
+            
+            <label>نام کتاب:</label>
+            <input type="text" id="bookName" placeholder="مثلاً: ادبیات فارسی ۱">
+
+            <label>تاریخ (دستی):</label>
+            <input type="text" id="examDate" placeholder="مثلاً: ۱۴۰۵/۹/۱۵">
+
+            <label>ساعت:</label>
+            <input type="time" id="examTime">
+
+            <label>وضعیت امتحان:</label>
+            <select id="examStatus">
+                <option value="در انتظار">در انتظار</option>
+                <option value="در حال برگزاری">در حال برگزاری</option>
+                <option value="پایان یافته">پایان یافته</option>
+            </select>
+
+            <button id="generateCodeBtn">تولید کد JSON 🛠</button>
+            
+            <!-- بخش نمایش کد تولید شده -->
+            <textarea id="jsonOutput" readonly style="display:none;" rows="6"></textarea>
+            <button id="copyCodeBtn" style="display:none;" class="copy-btn">کپی کد 📋</button>
+
+            <button id="cancelAdminBtn" class="cancel-btn">بستن پنل ❌</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
