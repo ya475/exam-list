@@ -3,14 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لیست آزمون‌ها</title>
+    <title>سامانه اطلاع‌رسانی آزمون نوبت اول</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- هدر -->
+    <!-- هدر جدید -->
     <header>
-        <h1>لیست آزمون‌ها 📝</h1>
+        <div class="header-titles">
+            <h1>سامانه اطلاع‌رسانی آزمون نوبت اول</h1>
+            <span class="subtitle">گروه درسی و پرورشی دهم</span>
+        </div>
         <button class="menu-btn" id="menuBtn">☰</button>
     </header>
 
@@ -21,29 +24,37 @@
         <button id="adminPanelBtn">ورود به پنل ادمین ⚙️</button>
     </nav>
 
-    <!-- لیست آزمون‌ها برای کاربران -->
+    <!-- لیست آزمون‌ها برای کاربران (جدول) -->
     <main id="examListContainer">
-        <p style="text-align:center; color:#fff;">در حال بارگذاری...</p>
+        <!-- جدول توسط جاوااسکریپت ساخته میشه -->
     </main>
+
+    <!-- فوتر (پایین صفحه) -->
+    <footer>
+        کلیه حقوق مادی و معنوی این سامانه متعلق به گروه درسی‌وپرورشی دهم می‌باشد
+    </footer>
 
     <!-- پنجره لاگین (رمز عبور) -->
     <div class="modal-overlay" id="loginModal">
         <div class="glass-panel login-box">
-            <h2>ورود ادمین</h2>
+            <div class="panel-header">
+                <h2>ورود ادمین</h2>
+                <button id="closeLoginBtn" class="close-panel-btn">&times;</button>
+            </div>
             <p>لطفاً رمز عبور را وارد کنید</p>
             <input type="password" id="adminPassword" placeholder="••••••••">
             <p id="errorMsg" class="error-msg"></p>
-            <div style="display: flex; gap: 10px; margin-top: 15px;">
-                <button id="submitPasswordBtn" class="primary-btn">تایید</button>
-                <button id="closeLoginBtn" class="secondary-btn">بازگشت</button>
-            </div>
+            <button id="submitPasswordBtn" class="primary-btn">تایید و ورود</button>
         </div>
     </div>
 
     <!-- پنل ادمین (کدساز) -->
     <div class="modal-overlay" id="adminPanel">
         <div class="glass-panel admin-content">
-            <h2>ساخت کد آزمون جدید</h2>
+            <div class="panel-header">
+                <h2>ساخت کد آزمون</h2>
+                <button id="cancelAdminBtn" class="close-panel-btn">&times;</button>
+            </div>
             
             <label>نام کتاب:</label>
             <input type="text" id="bookName" placeholder="مثلاً: ادبیات فارسی ۱">
@@ -61,13 +72,13 @@
                 <option value="پایان یافته">پایان یافته</option>
             </select>
 
+            <label>توضیحات (اختیاری):</label>
+            <input type="text" id="examDesc" placeholder="مثلاً: فصل ۱ تا ۳">
+
             <button id="generateCodeBtn" class="primary-btn">تولید کد JSON 🛠</button>
             
-            <!-- بخش نمایش کد تولید شده -->
             <textarea id="jsonOutput" readonly style="display:none;" rows="6"></textarea>
             <button id="copyCodeBtn" style="display:none;" class="success-btn">کپی کد 📋</button>
-
-            <button id="cancelAdminBtn" class="secondary-btn">بازگشت به لیست ❌</button>
         </div>
     </div>
 
