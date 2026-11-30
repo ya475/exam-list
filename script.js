@@ -19,10 +19,10 @@ const jsonOutput = document.getElementById('jsonOutput');
 const copyCodeBtn = document.getElementById('copyCodeBtn');
 const examListContainer = document.getElementById('examListContainer');
 
-// --- متغیرهای امنیتی (قفل) ---
+// --- متغیرهای امنیتی ---
 const CORRECT_PASSWORD = "90465262";
 let failedAttempts = 0;
-let lockTime = 0; // زمان قفل به ثانیه
+let lockTime = 0; 
 let isLocked = false;
 
 // --- توابع منو ---
@@ -31,7 +31,7 @@ closeBtn.addEventListener('click', () => sideMenu.classList.remove('active'));
 
 adminPanelBtn.addEventListener('click', () => {
     sideMenu.classList.remove('active');
-    loginModal.classList.add('active'); // باز کردن مودال لاگین
+    loginModal.classList.add('active'); 
 });
 
 closeLoginBtn.addEventListener('click', () => {
@@ -40,40 +40,31 @@ closeLoginBtn.addEventListener('click', () => {
     errorMsg.innerText = '';
 });
 
-// --- منطق رمز عبور و قفل ---
+// --- منطق رمز عبور ---
 submitPasswordBtn.addEventListener('click', () => {
     if (isLocked) return;
-
     const enteredPass = adminPasswordInput.value;
 
     if (enteredPass === CORRECT_PASSWORD) {
-        // رمز درست
         loginModal.classList.remove('active');
         adminPanel.classList.add('active');
         adminPasswordInput.value = '';
         errorMsg.innerText = '';
-        failedAttempts = 0; // ریست کردن تعداد تلاش
+        failedAttempts = 0; 
     } else {
-        // رمز غلط
         failedAttempts++;
         adminPasswordInput.value = '';
         
         if (failedAttempts >= 3) {
-            // محاسبه زمان قفل
-            if (lockTime === 0) {
-                lockTime = 10; // اول ۱۰ ثانیه
-            } else if (lockTime === 10) {
-                lockTime = 30; // دوم ۳۰ ثانیه
-            } else if (lockTime === 30) {
-                lockTime = 50; // سوم ۵۰ ثانیه
-            } else {
-                lockTime += 20; // بعد از این هر بار ۲۰ ثانیه اضافه میشه
-            }
+            if (lockTime === 0) lockTime = 10;
+            else if (lockTime === 10) lockTime = 30;
+            else if (lockTime === 30) lockTime = 50;
+            else lockTime += 20;
             
             startLock(lockTime);
-            failedAttempts = 0; // ریست کردن برای دور بعدی
+            failedAttempts = 0; 
         } else {
-            errorMsg.innerText = `رمز اشتباه است. ${3 - failedAttempts} تلاش دیگر باقی مانده.`;
+            errorMsg.innerText = `رمز اشتباه است. ${3 - failedAttempts} تلاش دیگر.`;
         }
     }
 });
@@ -83,72 +74,90 @@ function startLock(seconds) {
     submitPasswordBtn.disabled = true;
     submitPasswordBtn.style.opacity = '0.5';
     adminPasswordInput.disabled = true;
-
     let timeLeft = seconds;
 
     const timer = setInterval(() => {
-        errorMsg.innerText = `به دلیل تلاش‌های ناموفق، تا ${timeLeft} ثانیه دیگر قفل هستید.`;
+        errorMsg.innerText = `قفل موقت: ${timeLeft} ثانیه صبر کنید.`;
         timeLeft--;
-
         if (timeLeft < 0) {
             clearInterval(timer);
             isLocked = false;
             submitPasswordBtn.disabled = false;
             submitPasswordBtn.style.opacity = '1';
             adminPasswordInput.disabled = false;
-            errorMsg.innerText = 'قفل باز شد. دوباره تلاش کنید.';
+            errorMsg.innerText = 'قفل باز شد.';
         }
     }, 1000);
 }
 
-// --- توابع پنل ادمین ---
+// --- بستن پنل ادمین ---
 cancelAdminBtn.addEventListener('click', () => {
     adminPanel.classList.remove('active');
-    // پاک کردن فرم
     document.getElementById('bookName').value = '';
     document.getElementById('examDate').value = '';
     document.getElementById('examTime').value = '';
+    document.getElementById('examDesc').value = '';
     jsonOutput.style.display = 'none';
     copyCodeBtn.style.display = 'none';
 });
 
-// --- خواندن و نمایش داده‌ها ---
+// --- خواندن و نمایش داده‌ها (جدول) ---
 async function loadExams() {
     try {
         const response = await fetch('data.json');
         const exams = await response.json();
         renderExams(exams);
     } catch (error) {
-        examListContainer.innerHTML = '<p style="text-align:center; color:#e74c3c;">خطا در بارگذاری اطلاعات.</p>';
+        examListContainer.innerHTML = '<p style="text-align:center; color:#fff;">خطا در بارگذاری اطلاعات.</p>';
     }
 }
 
 function renderExams(exams) {
     examListContainer.innerHTML = '';
     if (exams.length === 0) {
-        examListContainer.innerHTML = '<p style="text-align:center; color:#aaa;">هیچ آزمونی ثبت نشده است.</p>';
+        examListContainer.innerHTML = '<p style="text-align:center; color:#fff; margin-top: 50px;">هیچ آزمونی ثبت نشده است.</p>';
         return;
     }
+
+    const tableContainer = document.createElement('div');
+    tableContainer.className = 'table-container';
+    
+    let tableHTML = `
+        <table>
+            <thead>
+                <tr>
+                    <th>نام کتاب</th>
+                    <th>تاریخ</th>
+                    <th>ساعت</th>
+                    <th>وضعیت</th>
+                    <th>توضیحات</th>
+                </tr>
+            </thead>
+            <tbody>
+    `;
 
     exams.slice().reverse().forEach(exam => {
         let statusClass = 'status-pending';
         if (exam.status === 'در حال برگزاری') statusClass = 'status-ongoing';
         if (exam.status === 'پایان یافته') statusClass = 'status-finished';
 
-        const card = document.createElement('div');
-        card.className = 'exam-card';
-        card.innerHTML = `
-            <h3>${exam.book}</h3>
-            <div class="exam-details">
-                <span>📅 تاریخ: ${exam.date}</span>
-                <span>⏰ ساعت: ${exam.time}</span>
-            </div>
-            <div style="margin-top: 10px;">
-                <span class="status-badge ${statusClass}">${exam.status}</span>
-            </div>
+        // اگه توضیحات خالی بود، خط تیره بذار
+        const descText = exam.desc ? exam.desc : '—';
+
+        tableHTML += `
+            <tr>
+                <td style="font-weight: 700;">${exam.book}</td>
+                <td>${exam.date}</td>
+                <td>${exam.time}</td>
+                <td><span class="status-badge ${statusClass}">${exam.status}</span></td>
+                <td class="desc-cell">${descText}</td>
+            </tr>
         `;
-        examListContainer.appendChild(card);
     });
+
+    tableHTML += `</tbody></table>`;
+    tableContainer.innerHTML = tableHTML;
+    examListContainer.appendChild(tableContainer);
 }
 
 // --- تولید کد JSON ---
@@ -157,16 +166,21 @@ generateCodeBtn.addEventListener('click', () => {
     const date = document.getElementById('examDate').value.trim();
     const time = document.getElementById('examTime').value;
     const status = document.getElementById('examStatus').value;
+    const desc = document.getElementById('examDesc').value.trim(); // دریافت توضیحات
 
     if (!book || !date || !time) {
-        alert('لطفاً همه فیلدها را پر کنید.');
+        alert('لطفاً همه فیلدهای اجباری را پر کنید.');
         return;
     }
 
     const newExam = { book, date, time, status };
-    const jsonString = JSON.stringify(newExam, null, 2);
+    
+    // اگه توضیحات وارد شده بود، به آبجکت اضافه کن
+    if (desc !== '') {
+        newExam.desc = desc;
+    }
 
-    jsonOutput.value = jsonString;
+    jsonOutput.value = JSON.stringify(newExam, null, 2);
     jsonOutput.style.display = 'block';
     copyCodeBtn.style.display = 'block';
 });
@@ -176,9 +190,7 @@ copyCodeBtn.addEventListener('click', () => {
     jsonOutput.select();
     document.execCommand('copy');
     copyCodeBtn.innerText = 'کپی شد! ✅';
-    setTimeout(() => {
-        copyCodeBtn.innerText = 'کپی کد 📋';
-    }, 2000);
+    setTimeout(() => { copyCodeBtn.innerText = 'کپی کد 📋'; }, 2000);
 });
 
 // --- اجرای اولیه ---
