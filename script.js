@@ -144,9 +144,10 @@ function renderExams(exams) {
         if (exam.status === 'پایان یافته') statusClass = 'status-finished';
 
         const descText = exam.desc ? exam.desc : '—';
-        // ساخت دکمه دانلود در صورت وجود لینک
+        
+        // 🔥 تغییر اصلی اینجاست: اضافه شدن download و rel برای دانلود مستقیم
         const fileBtn = exam.link 
-            ? `<a href="${exam.link}" target="_blank" class="download-btn">دانلود 📄</a>` 
+            ? `<a href="${exam.link}" target="_blank" rel="noopener noreferrer" download class="download-btn">دانلود 📄</a>` 
             : `<span class="no-file">ندارد</span>`;
 
         tableHTML += `
