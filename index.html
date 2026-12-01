@@ -57,7 +57,7 @@
             </div>
             
             <label>نام کتاب:</label>
-            <input type="text" id="bookName" placeholder="مثلاً: ادبیات فارسی ۱">
+            <input type="text" id="bookName" placeholder="مثلاً: جامعه شناسی">
 
             <label>تاریخ (دستی):</label>
             <input type="text" id="examDate" placeholder="مثلاً: ۱۴۰۵/۹/۱۵">
@@ -73,11 +73,14 @@
             </select>
 
             <label>توضیحات (اختیاری):</label>
-            <input type="text" id="examDesc" placeholder="مثلاً: فصل ۱ تا ۳">
+            <input type="text" id="examDesc" placeholder="مثلاً: از فصل ۱ تا ۳">
+
+            <label>لینک نمونه سوال (اختیاری):</label>
+            <input type="text" id="examLink" placeholder="https://raw.githubusercontent.com/...">
 
             <button id="generateCodeBtn" class="primary-btn">تولید کد JSON 🛠</button>
             
-            <textarea id="jsonOutput" readonly style="display:none;" rows="6"></textarea>
+            <textarea id="jsonOutput" readonly style="display:none;" rows="8"></textarea>
             <button id="copyCodeBtn" style="display:none;" class="success-btn">کپی کد 📋</button>
         </div>
     </div>
