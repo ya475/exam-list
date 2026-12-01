@@ -97,6 +97,7 @@ cancelAdminBtn.addEventListener('click', () => {
     document.getElementById('examDate').value = '';
     document.getElementById('examTime').value = '';
     document.getElementById('examDesc').value = '';
+    document.getElementById('examLink').value = '';
     jsonOutput.style.display = 'none';
     copyCodeBtn.style.display = 'none';
 });
@@ -131,6 +132,7 @@ function renderExams(exams) {
                     <th>ساعت</th>
                     <th>وضعیت</th>
                     <th>توضیحات</th>
+                    <th>نمونه سوال</th>
                 </tr>
             </thead>
             <tbody>
@@ -141,8 +143,11 @@ function renderExams(exams) {
         if (exam.status === 'در حال برگزاری') statusClass = 'status-ongoing';
         if (exam.status === 'پایان یافته') statusClass = 'status-finished';
 
-        // اگه توضیحات خالی بود، خط تیره بذار
         const descText = exam.desc ? exam.desc : '—';
+        // ساخت دکمه دانلود در صورت وجود لینک
+        const fileBtn = exam.link 
+            ? `<a href="${exam.link}" target="_blank" class="download-btn">دانلود 📄</a>` 
+            : `<span class="no-file">ندارد</span>`;
 
         tableHTML += `
             <tr>
@@ -151,6 +156,7 @@ function renderExams(exams) {
                 <td>${exam.time}</td>
                 <td><span class="status-badge ${statusClass}">${exam.status}</span></td>
                 <td class="desc-cell">${descText}</td>
+                <td>${fileBtn}</td>
             </tr>
         `;
     });
@@ -166,7 +172,8 @@ generateCodeBtn.addEventListener('click', () => {
     const date = document.getElementById('examDate').value.trim();
     const time = document.getElementById('examTime').value;
     const status = document.getElementById('examStatus').value;
-    const desc = document.getElementById('examDesc').value.trim(); // دریافت توضیحات
+    const desc = document.getElementById('examDesc').value.trim();
+    const link = document.getElementById('examLink').value.trim();
 
     if (!book || !date || !time) {
         alert('لطفاً همه فیلدهای اجباری را پر کنید.');
@@ -175,10 +182,8 @@ generateCodeBtn.addEventListener('click', () => {
 
     const newExam = { book, date, time, status };
     
-    // اگه توضیحات وارد شده بود، به آبجکت اضافه کن
-    if (desc !== '') {
-        newExam.desc = desc;
-    }
+    if (desc !== '') newExam.desc = desc;
+    if (link !== '') newExam.link = link;
 
     jsonOutput.value = JSON.stringify(newExam, null, 2);
     jsonOutput.style.display = 'block';
